@@ -122,9 +122,9 @@ class UR7e_CubeGrasp(Node):
         if self.planning_done: return
         self.cube_pose = PointStamped()
         self.cube_pose.header = cube_pose.header
-        self.cube_pose.point.x = .138
-        self.cube_pose.point.y = .589
-        self.cube_pose.point.z = -.04
+        self.cube_pose.point.x = cube_pose.point.x
+        self.cube_pose.point.y = cube_pose.point.y
+        self.cube_pose.point.z = cube_pose.point.z
         self.get_logger().info(f"Target Acquired: {cube_pose.point}")
 
         self.add_collision_objects(
@@ -437,7 +437,6 @@ class UR7e_CubeGrasp(Node):
                     self.job_queue.append(pretop_sol_reset)
                 return 0
             
-        #Practicing moves
         # cube = CubeTracker(front_face='L') #Assume starting with front face 'F'
         # p = solve('L', -1, 3, cube)
         # p = solve('F', -1, p, cube)
